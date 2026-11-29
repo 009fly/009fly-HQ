@@ -103,7 +103,7 @@
   <link rel="stylesheet" href="services.css?v=20261029-mobile-layout">
   <link rel="stylesheet" href="hero-video.css?v=20261117-ig-poster">
   <link rel="stylesheet" href="hq-media.css?v=mobile-intel-copy-20261116">
-<style>.direct-contact-form{display:grid;gap:14px;margin:16px 0 0;font:11px "DM Mono",monospace;letter-spacing:.08em}.direct-contact-form label{display:grid;gap:7px;color:var(--contact-accent)}.direct-contact-form input,.direct-contact-form textarea{box-sizing:border-box;width:100%;border:1px solid var(--contact-border);border-radius:0;background:var(--contact-bg);color:var(--contact-ink);padding:11px;font:16px Inter,Arial,sans-serif;letter-spacing:0}.direct-contact-form textarea{resize:vertical;min-height:90px}.direct-contact-form input:focus,.direct-contact-form textarea:focus{outline:1px solid var(--contact-accent)}.direct-contact-form button{min-height:44px;cursor:pointer;background:var(--contact-accent);color:var(--contact-contrast);border:0;font:600 11px "DM Mono",monospace;letter-spacing:.1em}.direct-contact-form button:disabled{opacity:.55;cursor:wait}.direct-contact-form p{margin:0!important;font:12px Inter,Arial,sans-serif;color:var(--contact-ink)}.direct-contact-form small{font:11px Inter,Arial,sans-serif;letter-spacing:0;opacity:.75}.direct-contact-form [hidden]{display:none!important}</style><style>#contact-dialog{--contact-accent:#f2d400;--contact-contrast:#080808;--contact-bg:#101010;--contact-ink:#f1f1ee;--contact-border:#373737;box-sizing:border-box;width:min(490px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:#101010;border:1px solid #373737;box-shadow:0 18px 55px rgba(0,0,0,.65);padding:24px 26px;color:#c8c8c8}#contact-dialog::backdrop{background:rgba(0,0,0,.62)}#contact-dialog .release-log-heading{display:flex;align-items:center;justify-content:space-between;color:#f2d400;font:10px "DM Mono",monospace;letter-spacing:.12em;border-bottom:1px solid #303030;padding-bottom:12px}#contact-dialog .contact-close{background:none;border:0;color:#f2d400;font-size:24px;min-height:32px;min-width:32px;cursor:pointer}#contact-open{background:transparent;cursor:pointer}#contact-open:hover{background:#f2d400;color:#080808}@media(max-width:800px){#contact-dialog{padding:18px 16px}}</style></head>
+<style>.direct-contact-form{display:grid;gap:14px;margin:16px 0 0;font:11px "DM Mono",monospace;letter-spacing:.08em}.direct-contact-form label{display:grid;gap:7px;color:var(--contact-accent)}.direct-contact-form input,.direct-contact-form textarea{box-sizing:border-box;width:100%;border:1px solid var(--contact-border);border-radius:0;background:var(--contact-bg);color:var(--contact-ink);padding:11px;font:16px Inter,Arial,sans-serif;letter-spacing:0}.direct-contact-form input::placeholder,.direct-contact-form textarea::placeholder{font:400 11px "DM Mono",monospace;letter-spacing:.08em;opacity:.75}.direct-contact-form textarea{resize:vertical;min-height:90px}.direct-contact-form input:focus,.direct-contact-form textarea:focus{outline:1px solid var(--contact-accent)}.direct-contact-form button{min-height:44px;cursor:pointer;background:var(--contact-accent);color:var(--contact-contrast);border:0;font:600 11px "DM Mono",monospace;letter-spacing:.1em}.direct-contact-form button:disabled{opacity:.55;cursor:wait}.direct-contact-form p{margin:0!important;font:12px Inter,Arial,sans-serif;color:var(--contact-ink)}.direct-contact-form small{font:11px Inter,Arial,sans-serif;letter-spacing:0;opacity:.75}.direct-contact-form [hidden]{display:none!important}</style><style>#contact-dialog{--contact-accent:#f2d400;--contact-contrast:#080808;--contact-bg:#101010;--contact-ink:#f1f1ee;--contact-border:#373737;box-sizing:border-box;width:min(490px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:#101010;border:1px solid #373737;box-shadow:0 18px 55px rgba(0,0,0,.65);padding:24px 26px;color:#c8c8c8}#contact-dialog::backdrop{background:rgba(0,0,0,.62)}#contact-dialog .release-log-heading{display:flex;align-items:center;justify-content:space-between;color:#f2d400;font:10px "DM Mono",monospace;letter-spacing:.12em;border-bottom:1px solid #303030;padding-bottom:12px}#contact-dialog .contact-close{background:none;border:0;color:#f2d400;font-size:24px;min-height:32px;min-width:32px;cursor:pointer}#contact-open{background:transparent;cursor:pointer}#contact-open:hover{background:#f2d400;color:#080808}@media(max-width:800px){#contact-dialog{padding:18px 16px}}</style></head>
 <body>
   <header class="nav">
     <div class="hq-nav-left"><a class="brand" href="#top" aria-label="009FLY home"><img class="brand-logo" src="009fly-nav-logo-lossless.webp" alt="009FLY logo"></a><div id="hq-presence" class="hq-presence" data-state="pending" title="Estimated active browsers on Headquarters in the last 90 seconds"><span class="hq-presence-dot" aria-hidden="true"></span><span id="hq-presence-count">—</span><span id="hq-presence-label">AGENTS ONLINE</span></div></div>
@@ -241,17 +241,22 @@
         <h2>HAVE A<br>MISSION?</h2>
         <button type="button" class="button" id="contact-open" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:44px" aria-haspopup="dialog">LET’S SPEAK <span aria-hidden="true">↗</span></button>
       </div>
-      <p class="hq-presence-privacy mono">LIVE VISITOR COUNT / ESTIMATED ACTIVE BROWSERS · TEMPORARY ANONYMOUS IDENTIFIERS</p>
+
       <div class="contact-footer mono">
         <span>009FLY / BOSTON</span>
         <details class="release-log">
-          <summary aria-label="View website update history">UPDATE LOG / V1.4 <span class="release-log-plus" aria-hidden="true">+</span></summary>
+          <summary aria-label="View website update history">UPDATE LOG / V1.5 <span class="release-log-plus" aria-hidden="true">+</span></summary>
           <div class="release-log-panel">
             <div class="release-log-heading">
               <span>009FLY / RELEASE HISTORY</span>
               <span>ARCHIVE / 001</span>
             </div>
             <div class="release-log-entries" role="region" aria-label="Release history; scroll for older updates" tabindex="0">
+            <div class="release-log-entry">
+              <span class="release-log-version">V1.5 / NOV 2026</span>
+              <strong>CONTACT / DIRECT MESSAGING</strong>
+              <p>Replaced Calendly with a private contact form for name, phone number and message, with direct email delivery, matching technical typography and responsive desktop and mobile layouts.</p>
+            </div>
             <div class="release-log-entry">
               <span class="release-log-version">V1.4 / NOV 2026</span>
               <strong>CONTACT / DIRECT BOOKING</strong>
