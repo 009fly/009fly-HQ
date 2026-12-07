@@ -188,6 +188,69 @@
  #music .hq-music-layout #hq-media-grid[data-desktop-slide="2"]>.hq-media-card:nth-child(5){display:flex}
 }
 </style>
+<style>
+.hq-stats {
+  padding: 32px 4vw;
+  border-bottom: 1px solid #252525;
+  background: #080808;
+}
+
+.hq-stats-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hq-stats-list li {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  padding: 12px 16px;
+  text-align: center;
+}
+
+.hq-stats-list li + li {
+  border-left: 1px solid #252525;
+}
+
+.hq-stat-value {
+  color: #f2d400;
+  font-size: clamp(42px, 5.5vw, 76px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.07em;
+}
+
+.hq-stat-label {
+  color: #b8b8b8;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .hq-stats {
+    padding: 14px 22px;
+  }
+
+  .hq-stats-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hq-stats-list li {
+    padding: 18px 10px;
+  }
+
+  .hq-stats-list li:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .hq-stats-list li:nth-child(n + 3) {
+    border-top: 1px solid #252525;
+  }
+}
+</style>
 </head>
 <body>
   <header class="nav">
@@ -324,6 +387,27 @@
         </div>
         <a class="button" href="#contact">START A PROJECT <span aria-hidden="true">↗</span></a>
       </div>
+    </section>
+
+    <section class="hq-stats" aria-label="009fly in numbers">
+      <ul class="hq-stats-list" role="list">
+        <li>
+          <strong class="hq-stat-value">50+</strong>
+          <span class="mono hq-stat-label">Clients Served</span>
+        </li>
+        <li>
+          <strong class="hq-stat-value">6+</strong>
+          <span class="mono hq-stat-label">Years of Experience</span>
+        </li>
+        <li>
+          <strong class="hq-stat-value">1</strong>
+          <span class="mono hq-stat-label">Goal</span>
+        </li>
+        <li>
+          <strong class="hq-stat-value">0</strong>
+          <span class="mono hq-stat-label">Missions Failed</span>
+        </li>
+      </ul>
     </section>
 
     <section id="contact" class="section contact">
