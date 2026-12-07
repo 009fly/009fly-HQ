@@ -223,6 +223,16 @@
   letter-spacing: -.07em;
 }
 
+.hq-stats-list .hq-stat-revenue {
+  container-type: inline-size;
+}
+
+.hq-stat-revenue .hq-stat-value {
+  font-size: clamp(24px, 4vw, 76px);
+  font-size: min(clamp(42px, 5.5vw, 76px), 22cqi);
+  white-space: nowrap;
+}
+
 .hq-stat-label {
   color: #b8b8b8;
   line-height: 1.5;
@@ -391,6 +401,10 @@
 
     <section class="hq-stats" aria-label="009fly in numbers">
       <ul class="hq-stats-list" role="list">
+        <li class="hq-stat-revenue">
+          <strong class="hq-stat-value">$10,000+</strong>
+          <span class="mono hq-stat-label">Client Revenue</span>
+        </li>
         <li>
           <strong class="hq-stat-value">50+</strong>
           <span class="mono hq-stat-label">Clients Served</span>
@@ -398,10 +412,6 @@
         <li>
           <strong class="hq-stat-value">6+</strong>
           <span class="mono hq-stat-label">Years of Experience</span>
-        </li>
-        <li>
-          <strong class="hq-stat-value">1</strong>
-          <span class="mono hq-stat-label">Goal</span>
         </li>
         <li>
           <strong class="hq-stat-value">0</strong>
