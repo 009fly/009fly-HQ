@@ -190,6 +190,7 @@
 </style>
 <style>
 .hq-stats {
+  --hq-stat-number-size: clamp(42px, 5.5vw, 76px);
   padding: 32px 4vw;
   border-bottom: 1px solid #252525;
   background: #080808;
@@ -205,6 +206,7 @@
 
 .hq-stats-list li {
   display: grid;
+  grid-template-rows: var(--hq-stat-number-size) auto;
   align-content: start;
   gap: 9px;
   padding: 12px 16px;
@@ -216,8 +218,9 @@
 }
 
 .hq-stat-value {
+  align-self: end;
   color: #f2d400;
-  font-size: clamp(42px, 5.5vw, 76px);
+  font-size: var(--hq-stat-number-size);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -.07em;
@@ -229,7 +232,7 @@
 
 .hq-stat-revenue .hq-stat-value {
   font-size: clamp(24px, 4vw, 76px);
-  font-size: min(clamp(42px, 5.5vw, 76px), 22cqi);
+  font-size: min(var(--hq-stat-number-size), 22cqi);
   white-space: nowrap;
 }
 
