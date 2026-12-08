@@ -273,13 +273,8 @@
     isolation: isolate;
     overflow: hidden;
     background: #000;
-    color: #f8d800;
-    font: 500 clamp(9px, 1.15vw, 14px)/1.2 "DM Mono", monospace;
-    letter-spacing: .14em;
     opacity: var(--intro-opacity, 1);
     transition: opacity 400ms ease-in-out;
-    --intro-x: clamp(16px, 5.3vw, 68px);
-    --intro-y: clamp(18px, 6.15dvh, 45px);
   }
   #hq-intro.is-leaving { opacity: 0; pointer-events: none; }
   #hq-intro.is-blending:not(.is-leaving) { transition: none; }
@@ -292,38 +287,6 @@
     inline-size: clamp(126px, 22vw, 165px);
     block-size: auto;
   }
-  #hq-intro .intro-corner { position: absolute; white-space: nowrap; }
-  #hq-intro .intro-name {
-    inset: max(var(--intro-y), env(safe-area-inset-top)) auto auto max(var(--intro-x), env(safe-area-inset-left));
-  }
-  #hq-intro .intro-location {
-    inset: max(var(--intro-y), env(safe-area-inset-top)) max(var(--intro-x), env(safe-area-inset-right)) auto auto;
-    display: grid;
-    gap: .4em;
-    text-align: right;
-  }
-  #hq-intro .intro-channel {
-    inset: auto max(var(--intro-x), env(safe-area-inset-right)) max(var(--intro-y), env(safe-area-inset-bottom)) auto;
-  }
-  #hq-intro .intro-progress {
-    inset: auto auto max(var(--intro-y), env(safe-area-inset-bottom)) max(var(--intro-x), env(safe-area-inset-left));
-    display: flex;
-    align-items: center;
-    gap: clamp(8px, 1.2vw, 16px);
-    font-variant-numeric: tabular-nums;
-  }
-  #hq-intro .intro-track {
-    display: block;
-    inline-size: clamp(72px, 22vw, 228px);
-    block-size: clamp(7px, 1.15vw, 12px);
-    background: repeating-linear-gradient(104deg, #343325 0 60%, transparent 60% 100%) 0 0 / 10px 100%;
-  }
-  #hq-intro .intro-fill {
-    display: block;
-    height: 100%;
-    background: repeating-linear-gradient(104deg, #d3b804 0 60%, transparent 60% 100%) 0 0 / 10px 100%;
-    clip-path: inset(0 100% 0 0);
-  }
   @media (prefers-reduced-motion: reduce) {
     html.hq-intro-active { overflow: visible; }
     #hq-intro { display: none; }
@@ -333,17 +296,7 @@
 <body>
 <template id="hq-intro-template">
   <div id="hq-intro" aria-hidden="true">
-    <span class="intro-corner intro-name">009FLY / HQ</span>
-    <span class="intro-corner intro-location">
-      <span>BOSTON, MA — USA</span>
-      <span>42.3601° N / 71.0589° W</span>
-    </span>
     <video width="330" height="330" muted playsinline disablepictureinpicture preload="auto"></video>
-    <span class="intro-corner intro-progress">
-      <span class="intro-track"><span class="intro-fill"></span></span>
-      <span class="intro-percent">000%</span>
-    </span>
-    <span class="intro-corner intro-channel">SECURE CHANNEL</span>
   </div>
 </template>
 <script>
@@ -361,8 +314,6 @@
 
     const intro = document.getElementById('hq-intro-template').content.firstElementChild.cloneNode(true);
     const logo = intro.querySelector('video');
-    const fill = intro.querySelector('.intro-fill');
-    const percent = intro.querySelector('.intro-percent');
     let animationFrame;
     let closing = false;
     let safetyTimeout = setTimeout(dismiss, 2500);
@@ -391,16 +342,10 @@
       if (event.matches) dismiss();
     }
 
-    function showProgress(progress) {
-      fill.style.clipPath = `inset(0 ${100 * (1 - progress)}% 0 0)`;
-      percent.textContent = `${String(Math.floor(progress * 100)).padStart(3, '0')}%`;
-    }
-
     function update() {
       if (closing) return;
       if (Number.isFinite(logo.duration) && logo.duration > 0) {
         const fadeStart = logo.duration * 2 / 3; // The final half loop is the crossfade.
-        showProgress(Math.min(1, logo.currentTime / fadeStart));
         if (logo.currentTime >= fadeStart) {
           const phase = Math.min(1, (logo.currentTime - fadeStart) / (logo.duration - fadeStart));
           const blend = phase * phase * (3 - 2 * phase);
@@ -419,7 +364,6 @@
       update();
     }, { once: true });
     logo.addEventListener('ended', () => {
-      showProgress(1);
       intro.style.setProperty('--intro-opacity', '0');
       dismiss();
     }, { once: true });
