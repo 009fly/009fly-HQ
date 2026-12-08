@@ -276,12 +276,14 @@
     color: #f8d800;
     font: 500 clamp(9px, 1.15vw, 14px)/1.2 "DM Mono", monospace;
     letter-spacing: .14em;
-    opacity: 1;
+    opacity: var(--intro-opacity, 1);
     transition: opacity 400ms ease-in-out;
     --intro-x: clamp(16px, 5.3vw, 68px);
     --intro-y: clamp(18px, 6.15dvh, 45px);
   }
   #hq-intro.is-leaving { opacity: 0; pointer-events: none; }
+  #hq-intro.is-blending:not(.is-leaving) { transition: none; }
+  #hq-intro.is-blending video { filter: blur(var(--intro-blur, 0px)); }
   #hq-intro video {
     display: block;
     position: absolute;
@@ -363,7 +365,7 @@
     const percent = intro.querySelector('.intro-percent');
     let animationFrame;
     let closing = false;
-    const safetyTimeout = setTimeout(dismiss, 5000);
+    let safetyTimeout = setTimeout(dismiss, 2500);
 
     function dismiss() {
       if (closing) return;
@@ -397,14 +399,28 @@
     function update() {
       if (closing) return;
       if (Number.isFinite(logo.duration) && logo.duration > 0) {
-        showProgress(Math.min(1, logo.currentTime / logo.duration));
+        const fadeStart = logo.duration * 2 / 3; // The final half loop is the crossfade.
+        showProgress(Math.min(1, logo.currentTime / fadeStart));
+        if (logo.currentTime >= fadeStart) {
+          const phase = Math.min(1, (logo.currentTime - fadeStart) / (logo.duration - fadeStart));
+          const blend = phase * phase * (3 - 2 * phase);
+          intro.classList.add('is-blending');
+          intro.style.setProperty('--intro-opacity', String(1 - blend));
+          intro.style.setProperty('--intro-blur', `${4 * blend}px`);
+        }
       }
       animationFrame = requestAnimationFrame(update);
     }
 
-    logo.addEventListener('playing', update, { once: true });
+    logo.addEventListener('playing', () => {
+      if (closing) return;
+      clearTimeout(safetyTimeout);
+      safetyTimeout = setTimeout(dismiss, 5000);
+      update();
+    }, { once: true });
     logo.addEventListener('ended', () => {
       showProgress(1);
+      intro.style.setProperty('--intro-opacity', '0');
       dismiss();
     }, { once: true });
     logo.addEventListener('error', dismiss, { once: true });
@@ -414,7 +430,7 @@
     document.documentElement.classList.add('hq-intro-active');
     document.body.prepend(intro);
     logo.muted = true;
-    logo.src = './hq-intro-spin-60.mp4';
+    logo.src = './hq-intro-spin-outro.mp4';
     logo.play().catch(dismiss);
   })();
 </script>
