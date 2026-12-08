@@ -273,7 +273,7 @@
     isolation: isolate;
     overflow: hidden;
     background: #000;
-    color: #858770;
+    color: #f8d800;
     font: 500 clamp(9px, 1.15vw, 14px)/1.2 "DM Mono", monospace;
     letter-spacing: .14em;
     opacity: 1;
@@ -293,12 +293,14 @@
   #hq-intro .intro-corner { position: absolute; white-space: nowrap; }
   #hq-intro .intro-name {
     inset: max(var(--intro-y), env(safe-area-inset-top)) auto auto max(var(--intro-x), env(safe-area-inset-left));
-    color: #f8d800;
-  }
-  #hq-intro .intro-channel {
-    inset: max(var(--intro-y), env(safe-area-inset-top)) max(var(--intro-x), env(safe-area-inset-right)) auto auto;
   }
   #hq-intro .intro-location {
+    inset: max(var(--intro-y), env(safe-area-inset-top)) max(var(--intro-x), env(safe-area-inset-right)) auto auto;
+    display: grid;
+    gap: .4em;
+    text-align: right;
+  }
+  #hq-intro .intro-channel {
     inset: auto max(var(--intro-x), env(safe-area-inset-right)) max(var(--intro-y), env(safe-area-inset-bottom)) auto;
   }
   #hq-intro .intro-progress {
@@ -330,13 +332,16 @@
 <template id="hq-intro-template">
   <div id="hq-intro" aria-hidden="true">
     <span class="intro-corner intro-name">009FLY / HQ</span>
-    <span class="intro-corner intro-channel">SECURE CHANNEL</span>
+    <span class="intro-corner intro-location">
+      <span>BOSTON, MA — USA</span>
+      <span>42.3601° N / 71.0589° W</span>
+    </span>
     <video width="330" height="330" muted playsinline disablepictureinpicture preload="auto"></video>
     <span class="intro-corner intro-progress">
       <span class="intro-track"><span class="intro-fill"></span></span>
       <span class="intro-percent">000%</span>
     </span>
-    <span class="intro-corner intro-location">BOSTON / MA</span>
+    <span class="intro-corner intro-channel">SECURE CHANNEL</span>
   </div>
 </template>
 <script>
