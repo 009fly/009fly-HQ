@@ -382,6 +382,20 @@
 }
 @media(max-width:360px){#intel .hq-intel-duo .intel-card.featured{grid-template-rows:18px auto 78px 44px 18px}}
 </style>
+<style>
+/* Three balanced footer slots, independent of label width. */
+#contact .contact-footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:12px;row-gap:0}
+#contact .hq-footer-identity{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0;line-height:1.5}
+#contact .contact-footer .release-log{justify-self:center}
+#contact .contact-footer .hq-referral-footer{justify-self:end;text-align:right;min-width:0;line-height:1.5}
+@media(max-width:800px){
+ #contact .contact-footer{column-gap:6px;font-size:9px;letter-spacing:.06em}
+ #contact .hq-footer-identity{flex-direction:column;align-items:flex-start;gap:2px}
+ #contact .contact-footer .hq-referral-footer{font-size:inherit;letter-spacing:inherit}
+ #contact .contact-footer .release-log summary{gap:4px}
+}
+@media(max-width:360px){#contact .contact-footer{font-size:8px;letter-spacing:0;column-gap:4px}}
+</style>
 </head>
 <body>
 <template id="hq-intro-template">
@@ -651,8 +665,7 @@
       </div>
 
       <div class="contact-footer mono">
-        <span>009FLY / BOSTON</span>
-        <a class="hq-referral-footer" href="/referral/">REFERRAL PROGRAM</a>
+        <div class="hq-footer-identity"><span>009FLY / BOSTON</span><span class="hq-footer-copyright">© 2026</span></div>
         <details class="release-log">
           <summary aria-label="View website update history">UPDATE LOG / V1.9 <span class="release-log-plus" aria-hidden="true">+</span></summary>
           <div class="release-log-panel">
@@ -662,12 +675,12 @@
             </div>
             <div class="release-log-entries" role="region" aria-label="Release history; scroll for older updates" tabindex="0">
             <div class="release-log-entry">
-              <span class="release-log-version">V1.9 / DEC 09 2026</span>
+              <span class="release-log-version">V1.9 / DEC 2026</span>
               <strong>HEADQUARTERS / REFERRAL PROGRAM</strong>
               <p>Introduced the permanent $20 referral program, a dedicated referral page and direct referral submissions. Added links in Latest Intel, navigation and footer.</p>
             </div>
             <div class="release-log-entry">
-              <span class="release-log-version">V1.8 / DEC 08 2026</span>
+              <span class="release-log-version">V1.8 / DEC 2026</span>
               <strong>HEADQUARTERS &amp; FLYOS / SITE UPDATES</strong>
               <p>Added new case studies to the hero and Services. Launched the spinning-logo intro and cleaned up the flyOS portfolio.</p>
             </div>
@@ -715,7 +728,7 @@
             <span class="release-log-end">END OF RECORD</span>
           </div>
         </details>
-        <span>© 2026</span>
+        <a class="hq-referral-footer" href="/referral/">REFERRAL PROGRAM</a>
       </div>
     </section>
   </main>
