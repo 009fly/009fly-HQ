@@ -5,7 +5,7 @@
   document.documentElement.classList.add('flyos-case-embed');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/case-studies-flyos.css?v=flush-window';
+  stylesheet.href = '/case-studies-flyos.css?v=scrollbar';
   document.head.append(stylesheet);
 
   const flyos = 'https://flyos.009fly.com';

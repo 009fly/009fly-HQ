@@ -16,6 +16,13 @@ html.flyos-case-embed {
   scrollbar-width:thin;
   scrollbar-color:var(--line) transparent;
 }
+@supports selector(::-webkit-scrollbar) {
+  html.flyos-case-embed { scrollbar-width:auto; scrollbar-color:auto; }
+  .flyos-case-embed::-webkit-scrollbar { width:7px; height:7px; }
+  .flyos-case-embed::-webkit-scrollbar-track { background:transparent; }
+  .flyos-case-embed::-webkit-scrollbar-thumb { background:var(--line); border-radius:8px; }
+  .flyos-case-embed::-webkit-scrollbar-button { display:none; width:0; height:0; }
+}
 .flyos-case-embed body { background:transparent; color:var(--ink); font-size:.875rem; overscroll-behavior:contain; }
 .flyos-case-embed .wrap { width:100%; max-width:1100px; padding-inline:var(--gutter); }
 .flyos-case-embed header.bar { position:sticky; top:0; z-index:5; border-color:var(--line); background:var(--tile); backdrop-filter:blur(16px); }
