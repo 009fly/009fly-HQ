@@ -181,8 +181,10 @@
 .hq-services-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
 #services .hq-services-actions .button { margin:0; }
 @media(min-width:801px) {
-  .hero-actions { position:absolute; right:64px; bottom:2px; }
-  .hero-bottom p { max-width:calc(100% - 372px); white-space:normal; }
+  .hero-bottom { justify-content:flex-start; gap:clamp(24px,4vw,64px); }
+  .hero-bottom p { min-width:0; white-space:normal; }
+  .hero-actions { flex:none; }
+  .hero-bottom .circle-link { flex:none; margin-left:auto; }
   #services .hq-services-actions { margin-top:auto; }
 }
 @media(max-width:800px) {
