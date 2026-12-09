@@ -1,0 +1,61 @@
+html.flyos-case-embed {
+  color-scheme:var(--case-scheme,dark);
+  --yellow:var(--case-accent,#f8d800);
+  --ink:var(--case-ink,#f6f5e9);
+  --fg:var(--ink);
+  --muted:var(--case-muted,#bbccbb);
+  --rule:var(--case-line,#354940);
+  --line:var(--rule);
+  --tile:var(--case-panel,rgba(8,37,24,.95));
+  --tile-hover:var(--case-panel2,rgba(10,59,37,.89));
+  --accent-ink:var(--case-contrast,#102119);
+  background:transparent;
+  overscroll-behavior:contain;
+}
+.flyos-case-embed body { background:transparent; color:var(--ink); font-size:14px; overscroll-behavior:contain; }
+.flyos-case-embed .wrap { width:100%; max-width:1100px; padding-inline:clamp(14px,3vw,28px); }
+.flyos-case-embed header.bar { border-color:var(--line); background:var(--tile); }
+.flyos-case-embed header.bar :is(.top,.head) { min-height:40px; justify-content:flex-start; }
+.flyos-case-embed header.bar .hq-brand { display:none; }
+.flyos-case-embed header.bar nav { display:flex; flex-wrap:wrap; gap:8px 18px; padding-block:8px; color:var(--muted); font-size:.68rem; letter-spacing:.055em; }
+.flyos-case-embed header.bar nav a:hover { color:var(--yellow); }
+.flyos-case-embed .hero { padding-block:22px 20px; }
+.flyos-case-embed .hero-row { display:block; }
+.flyos-case-embed :is(.hero h1,.display,.big) { font-size:clamp(1.65rem,4.1vw,2.65rem); line-height:1.02; letter-spacing:-.055em; text-transform:none; text-wrap:wrap; max-width:none; }
+.flyos-case-embed .hero h1 span { display:inline; color:inherit; }
+.flyos-case-embed .kicker { margin-bottom:7px; font-size:.67rem; }
+.flyos-case-embed :is(.lede,.hero-copy p) { margin-top:8px; color:var(--muted); font-size:.94rem; line-height:1.5; }
+.flyos-case-embed .hero-copy .link { margin-top:8px; }
+.flyos-case-embed .section { padding-block:24px; }
+.flyos-case-embed .overview { gap:10px; padding-bottom:24px; }
+.flyos-case-embed .category {
+  display:grid; grid-template-columns:clamp(68px,23%,112px) minmax(0,1fr);
+  min-height:0; border:1px solid var(--line); border-radius:8px; background:var(--tile);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+}
+.flyos-case-embed .category:hover { background:var(--tile-hover); border-color:var(--yellow); }
+.flyos-case-embed .category img { position:static; z-index:auto; height:100%; min-height:120px; }
+.flyos-case-embed .category:hover img { transform:none; }
+.flyos-case-embed .category::before { content:none; }
+.flyos-case-embed .category-content { padding:12px; justify-content:center; min-height:0; }
+.flyos-case-embed .category .mono { font-size:.62rem; }
+.flyos-case-embed .category h2 { font-size:clamp(1rem,2.1vw,1.3rem); letter-spacing:-.035em; margin:4px 0; }
+.flyos-case-embed .category p { font-size:.83rem; line-height:1.38; color:var(--muted); }
+.flyos-case-embed .category .go { font-size:.75rem; color:var(--yellow); margin-top:5px; }
+.flyos-case-embed .closeout h2 { font-size:1.35rem; }
+.flyos-case-embed :is(.case,.systems-grid div,.stage) { background:var(--tile); border-color:var(--line); }
+.flyos-case-embed :is(.case,.stage) { border-radius:8px; }
+.flyos-case-embed .case { margin-bottom:25px; }
+.flyos-case-embed .case-info,.flyos-case-embed .notes { padding:16px; }
+.flyos-case-embed .specimen { margin-inline:13px; }
+.flyos-case-embed :is(.choice,.arrow,.tab,.view) { background:var(--tile); color:var(--ink); border-color:var(--line); min-height:38px; border-radius:5px; }
+.flyos-case-embed :is(.choice,.arrow,.tab,.view):hover { border-color:var(--yellow); }
+.flyos-case-embed :is(.choice,.tab)[aria-selected="true"],.flyos-case-embed .view[aria-pressed="true"] { background:var(--tile-hover); color:var(--ink); border-color:var(--yellow); }
+.flyos-case-embed :is(.btn,.primary) { background:var(--yellow); color:var(--accent-ink); border-radius:5px; min-height:38px; }
+.flyos-case-embed :is(.btn,.primary):hover { filter:brightness(1.08); }
+.flyos-case-embed :is(.footer,.links,.end .actions) { gap:12px; }
+.flyos-case-embed .footer { padding-block:12px; }
+@media(max-width:680px) {
+  .flyos-case-embed :is(.overview,.case-info) { grid-template-columns:1fr; }
+  .flyos-case-embed .hero { padding-top:18px; }
+}
