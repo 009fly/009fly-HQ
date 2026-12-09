@@ -5,7 +5,7 @@
   document.documentElement.classList.add('flyos-case-embed');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/case-studies-flyos.css';
+  stylesheet.href = '/case-studies-flyos.css?v=window-cleanup';
   document.head.append(stylesheet);
 
   const flyos = 'https://flyos.009fly.com';
@@ -22,10 +22,23 @@
   });
   window.parent.postMessage({type:'flyos:case-studies-ready'}, flyos);
 
+  if (location.pathname === '/work/') {
+    document.querySelector('header.bar')?.remove();
+    document.querySelector('.closeout')?.remove();
+
+    const brandingDescription = document.querySelector('.category[href="/branding-and-design/"] p');
+    if (brandingDescription) brandingDescription.textContent = 'Brand identity for print, digital, and motion.';
+  }
+
   const internal = new Set(["/work/","/boston-web-design/","/creative-direction/","/branding-and-design/","/marketing-and-campaigns/"]);
   for (const link of document.querySelectorAll('a[href]')) {
     const url = new URL(link.href);
     const local = url.origin === location.origin;
+    const headquartersAction = local && url.pathname === '/' && ['#services', '#contact'].includes(url.hash);
+    if (headquartersAction || (url.origin === flyos && url.pathname === '/')) {
+      link.remove();
+      continue;
+    }
     if (local && url.pathname === '/' && !url.hash) {
       url.pathname = '/work/';
       link.setAttribute('aria-label', 'All case studies');

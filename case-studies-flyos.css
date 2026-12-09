@@ -41,6 +41,7 @@ html.flyos-case-embed {
 .flyos-case-embed .category .mono { font-size:.62rem; }
 .flyos-case-embed .category h2 { font-size:clamp(1rem,2.1vw,1.3rem); letter-spacing:-.035em; margin:4px 0; }
 .flyos-case-embed .category p { font-size:.83rem; line-height:1.38; color:var(--muted); }
+.flyos-case-embed .category[href*="/branding-and-design/"] p { max-inline-size:29ch; text-wrap:balance; }
 .flyos-case-embed .category .go { font-size:.75rem; color:var(--yellow); margin-top:5px; }
 .flyos-case-embed .closeout h2 { font-size:1.35rem; }
 .flyos-case-embed :is(.case,.systems-grid div,.stage) { background:var(--tile); border-color:var(--line); }
