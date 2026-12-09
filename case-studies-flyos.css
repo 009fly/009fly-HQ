@@ -69,7 +69,6 @@ html.flyos-case-embed {
 .flyos-case-embed :is(.choice,.arrow,.tab,.view) { background:var(--tile); color:var(--ink); border-color:var(--line); min-height:36px; border-radius:6px; font-size:.75rem; }
 .flyos-case-embed :is(.choice,.arrow,.tab,.view):hover { border-color:var(--yellow); }
 .flyos-case-embed :is(.choice,.tab)[aria-selected="true"],.flyos-case-embed .view[aria-pressed="true"] { background:var(--tile-hover); color:var(--ink); border-color:var(--yellow); }
-.flyos-case-embed .footer { gap:12px; padding-block:10px; font:700 .5625rem/1.5 var(--sans); letter-spacing:.12em; }
 @media(max-width:680px) {
   .flyos-case-embed :is(.overview,.case-info) { grid-template-columns:1fr; }
   .flyos-case-embed .hero { padding-top:17px; }
