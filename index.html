@@ -346,6 +346,12 @@
 @media(max-width:800px){#intel .hq-intel-duo{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88%;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;flex:none;padding-bottom:8px;scrollbar-color:#f8d800 #101010}#intel .hq-intel-duo .intel-card.featured{scroll-snap-align:start;min-height:320px;padding:30px 15px}#intel .hq-intel-duo .intel-card.featured h2{font-size:clamp(45px,13vw,80px)}.hq-intel-swipe{display:block;text-align:center;color:#bbccbb;font-size:10px;margin-top:12px}#contact .contact-footer{flex-wrap:wrap;row-gap:14px}#contact .hq-referral-footer{font-size:10px}}
 
 /* Latest Intel polish: shared content rows and distinct program colors. */
+/* Neutral headquarters canvas; individual projects retain their own colorways. */
+#intel{background:#080808;color:#f3f1ea;border-bottom-color:#292929}
+#intel .section-head{border-color:#292929}
+#intel .section-head .muted{color:#999}
+#intel .hq-intel-swipe{color:#aaa}
+
 #intel .hq-intel-duo .intel-card.featured{
  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:18px auto 70px 44px 18px;
  align-content:center;align-items:start;justify-items:center;gap:16px;
@@ -363,9 +369,9 @@
 }
 #intel .hq-intel-duo .intel-card.featured .hq-intel-launch:hover,#intel .hq-intel-duo .intel-card.featured .hq-intel-launch:focus-visible{background:#fff0a0;color:#080808}
 #intel .hq-intel-duo .intel-card.featured .hq-referral-motto{grid-row:5;margin:0;line-height:18px;font-size:10px;color:#eee}
-#intel .hq-intel-duo .intel-card.featured.hq-referral-card{background:#080808;border:1px solid #f8d800;color:#f3f1ea}
+#intel .hq-intel-duo .intel-card.featured.hq-referral-card{background:#1d428a;border:1px solid #f8d800;color:#f3f1ea}
 #intel .hq-intel-duo .intel-card.featured.hq-referral-card .tag,#intel .hq-intel-duo .intel-card.featured.hq-referral-card h2 span{color:#f8d800}
-#intel .hq-intel-duo .intel-card.featured.hq-referral-card p{color:#c9c9c9}
+#intel .hq-intel-duo .intel-card.featured.hq-referral-card p{color:#e2e8f3}
 @media(max-width:800px){
  #intel{min-height:0;padding-bottom:28px}
  #intel .hq-intel-duo{flex:none;margin-top:24px;margin-bottom:0;padding-bottom:6px}
@@ -513,7 +519,7 @@
           <span class="tag mono">LATEST</span>
           <h2>fly<span class="intel-os">OS</span></h2>
           <p>Introducing flyOS: <span class="hq-intel-subline">a revolutionary digital portfolio experience.</span></p>
-          <a class="text-link hq-intel-launch" href="https://flyos.009fly.com" target="_blank" rel="noopener">LAUNCH</a>
+          <a class="text-link hq-intel-launch" href="https://flyos.009fly.com" target="_blank" rel="noopener">LAUNCH ↗</a>
         </article>
         <article class="intel-card featured hq-referral-card">
           <span class="tag mono">REFERRAL PROGRAM / ACTIVE</span>
