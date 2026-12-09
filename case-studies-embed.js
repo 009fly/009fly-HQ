@@ -5,7 +5,7 @@
   document.documentElement.classList.add('flyos-case-embed');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/case-studies-flyos.css?v=compact-footer';
+  stylesheet.href = '/case-studies-flyos.css?v=flush-window';
   document.head.append(stylesheet);
 
   const flyos = 'https://flyos.009fly.com';
@@ -22,7 +22,7 @@
   });
   window.parent.postMessage({type:'flyos:case-studies-ready'}, flyos);
 
-  document.querySelector('main > :is(.closeout, .end)')?.remove();
+  for (const section of document.querySelectorAll('main > :is(.closeout, .end), body > footer.footer')) section.remove();
 
   if (location.pathname === '/work/') {
     document.querySelector('header.bar')?.remove();
