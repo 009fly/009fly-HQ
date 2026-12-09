@@ -181,17 +181,14 @@
 .hq-services-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
 #services .hq-services-actions .button { margin:0; }
 @media(min-width:801px) {
-  .hero { grid-template-columns:max-content minmax(0,1fr); column-gap:clamp(20px,3vw,48px); }
-  .hero > :is(.hero-meta,.hero-bottom) { grid-column:1/-1; }
-  .hero > .hero-meta { grid-row:1; }
-  .hero > .hero-copy { grid-area:2 / 1; }
-  .hero > .hero-bottom { grid-row:3; }
-  .hero-actions { grid-area:2 / 2; place-self:center; position:relative; z-index:2; max-width:100%; flex-wrap:wrap; justify-content:center; }
+  .hero-actions { position:absolute; right:64px; bottom:2px; }
+  .hero-bottom p { max-width:calc(100% - 372px); white-space:normal; }
   #services .hq-services-actions { margin-top:auto; }
 }
 @media(max-width:800px) {
-  .hero { grid-template-rows:auto minmax(0,1fr) auto auto auto minmax(68px,1fr); }
-  .hero-actions { grid-row:5; position:relative; z-index:2; max-width:100%; gap:8px; margin-top:24px; }
+  .hero { grid-template-rows:auto minmax(0,1fr) auto auto minmax(68px,1fr); }
+  .hero>.hero-bottom { gap:24px; }
+  .hero-actions { position:relative; z-index:2; max-width:100%; gap:8px; }
   .hero-actions .button { padding-inline:clamp(7px,2.8vw,14px); letter-spacing:.07em; }
 }
 
@@ -447,11 +444,11 @@
       </div>
       <div class="hero-bottom">
         <p>Boston-based <span class="hero-copy-role">creative director</span> working across music, visuals, and digital experiences.</p>
+        <div class="hero-actions">
+          <button type="button" class="button" id="hero-contact-open" aria-haspopup="dialog">CONTACT</button>
+          <a class="button hq-case-studies-link" href="/work/">EXPLORE CASE STUDIES <span aria-hidden="true">↗</span></a>
+        </div>
         <a class="circle-link" href="#intel" aria-label="Scroll to latest intel">↓</a>
-      </div>
-      <div class="hero-actions">
-        <button type="button" class="button" id="hero-contact-open" aria-haspopup="dialog">CONTACT</button>
-        <a class="button hq-case-studies-link" href="/work/">EXPLORE CASE STUDIES <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
