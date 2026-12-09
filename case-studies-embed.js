@@ -5,7 +5,7 @@
   document.documentElement.classList.add('flyos-case-embed');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/case-studies-flyos.css?v=window-cleanup';
+  stylesheet.href = '/case-studies-flyos.css?v=app-format';
   document.head.append(stylesheet);
 
   const flyos = 'https://flyos.009fly.com';
@@ -22,9 +22,10 @@
   });
   window.parent.postMessage({type:'flyos:case-studies-ready'}, flyos);
 
+  document.querySelector('main > :is(.closeout, .end)')?.remove();
+
   if (location.pathname === '/work/') {
     document.querySelector('header.bar')?.remove();
-    document.querySelector('.closeout')?.remove();
 
     const brandingDescription = document.querySelector('.category[href="/branding-and-design/"] p');
     if (brandingDescription) brandingDescription.textContent = 'Brand identity for print, digital, and motion.';
