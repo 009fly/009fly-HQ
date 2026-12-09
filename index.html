@@ -193,6 +193,20 @@
   .hero-actions { position:relative; z-index:2; max-width:100%; gap:8px; }
   .hero-actions .button { padding-inline:clamp(7px,2.8vw,14px); letter-spacing:.07em; }
 }
+
+#management .management-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr)); gap:10px; }
+#management .management-links .text-link {
+  display:flex; align-items:center; justify-content:space-between; justify-self:stretch;
+  min-height:46px; padding:9px 12px; border:1px solid currentColor;
+  transition:background-color .16s ease,color .16s ease;
+}
+#management .management-links .text-link span { margin-left:8px; }
+#management .management-links .text-link:is(:hover,:focus-visible) { background:#080808; border-color:#080808; color:#f2d400; }
+#management .management-links .text-link:focus-visible { outline:2px solid #080808; outline-offset:3px; }
+#management .management-links .text-link:active { background:#292600; }
+@media(prefers-reduced-motion:reduce) {
+  #management .management-links .text-link { transition:none; }
+}
 </style>
 <style>
 .hq-desktop-media-controls{display:none}
