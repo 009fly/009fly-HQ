@@ -245,9 +245,9 @@
  .nav{--hq-nav-gap:24px}
  .nav .nav-links{gap:var(--hq-nav-gap)}
  .hq-nav-left{margin-right:var(--hq-nav-gap)}
- .hq-presence{margin-left:auto;margin-right:0;padding:0}
+ .hq-presence{margin-inline:auto;padding-inline:6px}
  .hq-presence::after{content:none}
- .nav .hq-presence-divider{display:inline-block}
+ .nav .hq-presence-divider{display:none}
  #music .hq-music-layout{padding-block:clamp(12px,3vh,26px)}
  #music .hq-music-layout .hq-media-grid{--hq-compact-height:152px}
  #music .hq-music-layout .hq-media-card .hq-media-player{height:var(--hq-compact-height);min-height:var(--hq-compact-height)}
@@ -312,3 +312,7 @@
 @media(max-width:800px){
  #intel .hq-intel-single .intel-card.featured .hq-intel-subline{display:block;font-size:clamp(10px,3.2vw,13px)}
 }
+
+/* Keep the live indicator centered between the brand and navigation. */
+@media(min-width:801px){.nav .hq-nav-left{margin-right:0}.nav .hq-presence{flex:none}}
+@media(max-width:800px){.nav .hq-presence{font-size:10px;letter-spacing:.1em}}
