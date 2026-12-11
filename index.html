@@ -432,6 +432,32 @@
 }
 @media(prefers-reduced-motion:reduce){#intel .hq-intel-duo .hq-stylez-card .hq-album-cover{transition:none}}
 </style>
+<style>
+/* Keep all Latest Intel calls to action on the same horizontal baseline. */
+#intel .hq-intel-duo .intel-card.featured{
+ align-content:stretch;gap:12px;padding-block:24px;
+ grid-template-rows:18px minmax(min-content,1fr) 70px 44px 18px;
+}
+#intel .hq-intel-duo .intel-card.featured:not(.hq-stylez-card) h2{align-self:center}
+#intel .hq-intel-duo .intel-card.featured.hq-stylez-card{
+ align-content:stretch;gap:12px;padding-block:24px;
+ grid-template-rows:18px minmax(min-content,1fr) auto auto 44px 18px;
+}
+#intel .hq-intel-duo .hq-stylez-card .hq-album-cover{align-self:center}
+#intel .hq-intel-duo .hq-stylez-card .hq-stylez-links{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+ width:min(100%,280px);height:44px;align-items:stretch;
+}
+#intel .hq-intel-duo .hq-stylez-card .hq-stylez-links .hq-intel-launch,
+#intel .hq-intel-duo .hq-stylez-card .hq-stylez-links .hq-stylez-profile{
+ width:100%;min-width:0;height:44px;padding-inline:4px;white-space:nowrap;letter-spacing:.05em;
+}
+@media(max-width:800px){
+ #intel .hq-intel-duo .intel-card.featured{padding-block:20px;grid-template-rows:18px minmax(min-content,1fr) 60px 44px 18px}
+ #intel .hq-intel-duo .intel-card.featured.hq-stylez-card{padding-block:20px;grid-template-rows:18px minmax(min-content,1fr) auto auto 44px 18px}
+}
+@media(max-width:360px){#intel .hq-intel-duo .intel-card.featured:not(.hq-stylez-card){grid-template-rows:18px minmax(min-content,1fr) 78px 44px 18px}}
+</style>
 </head>
 <body>
 <template id="hq-intro-template">
@@ -536,7 +562,7 @@
   </header>
 
   <div class="ticker" aria-label="009FLY ticker">
-    <div class="ticker-track"><div class="ticker-set"><span>LOCAL TIME / <b class="ticker-time">--:--</b></span><i>✦</i><span>WELCOME TO HEADQUARTERS</span><i>✦</i><span>IN MEMORY OF TARIQ RODDY-FIGUEROA</span><i>✦</i><span>HAPPY BIRTHDAY STYLEZ B</span><i>✦</i></div><div class="ticker-set" aria-hidden="true"><span>LOCAL TIME / <b class="ticker-time">--:--</b></span><i>✦</i><span>WELCOME TO HEADQUARTERS</span><i>✦</i><span>IN MEMORY OF TARIQ RODDY-FIGUEROA</span><i>✦</i><span>HAPPY BIRTHDAY STYLEZ B</span><i>✦</i></div><div class="ticker-set" aria-hidden="true"><span>LOCAL TIME / <b class="ticker-time">--:--</b></span><i>✦</i><span>WELCOME TO HEADQUARTERS</span><i>✦</i><span>IN MEMORY OF TARIQ RODDY-FIGUEROA</span><i>✦</i><span>HAPPY BIRTHDAY STYLEZ B</span><i>✦</i></div><div class="ticker-set" aria-hidden="true"><span>LOCAL TIME / <b class="ticker-time">--:--</b></span><i>✦</i><span>WELCOME TO HEADQUARTERS</span><i>✦</i><span>IN MEMORY OF TARIQ RODDY-FIGUEROA</span><i>✦</i><span>HAPPY BIRTHDAY STYLEZ B</span><i>✦</i></div></div>
+    <div class="ticker-track"><div class="ticker-set"><span>LOCAL TIME / <b class="ticker-time">--:--</b></span><i>✦</i><span>WELCOME TO HEADQUARTERS</span><i>✦</i><span>IN MEMORY OF TARIQ RODDY-FIGUEROA</span><i>✦</i><span>HAPPY BIRTHDAY TO STYLEZ B!</span><i>✦</i></div><div class="ticker-set" aria-hidden="true"><span>LOCAL TIME / <b class="ticker-time">--:--</b></span><i>✦</i><span>WELCOME TO HEADQUARTERS</span><i>✦</i><span>IN MEMORY OF TARIQ RODDY-FIGUEROA</span><i>✦</i><span>HAPPY BIRTHDAY TO STYLEZ B!</span><i>✦</i></div><div class="ticker-set" aria-hidden="true"><span>LOCAL TIME / <b class="ticker-time">--:--</b></span><i>✦</i><span>WELCOME TO HEADQUARTERS</span><i>✦</i><span>IN MEMORY OF TARIQ RODDY-FIGUEROA</span><i>✦</i><span>HAPPY BIRTHDAY TO STYLEZ B!</span><i>✦</i></div><div class="ticker-set" aria-hidden="true"><span>LOCAL TIME / <b class="ticker-time">--:--</b></span><i>✦</i><span>WELCOME TO HEADQUARTERS</span><i>✦</i><span>IN MEMORY OF TARIQ RODDY-FIGUEROA</span><i>✦</i><span>HAPPY BIRTHDAY TO STYLEZ B!</span><i>✦</i></div></div>
   </div>
 
   <main id="top">
