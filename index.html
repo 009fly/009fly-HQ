@@ -404,33 +404,31 @@
 .hq-minimal-arrow{display:inline-block;flex:0 0 auto;width:1.05em;height:1.05em;vertical-align:-.13em;margin-inline-start:.65em;color:inherit;overflow:visible}
 </style>
 <style>
-/* STYLEZ B birthday spotlight — a third Intel card, preserving the existing two. */
+/* Latest Intel music feature. */
 @media(min-width:801px){
  #intel .hq-intel-duo{grid-template-columns:repeat(3,minmax(0,1fr))}
- #intel .hq-intel-duo .intel-card.featured:not(.hq-stylez-card){padding-inline:clamp(12px,2vw,32px)}
- #intel .hq-intel-duo .intel-card.featured:not(.hq-stylez-card) h2{font-size:clamp(36px,5vw,90px)}
+ #intel .hq-intel-duo .intel-card.featured:not(.hq-music-card){padding-inline:clamp(12px,2vw,32px)}
+ #intel .hq-intel-duo .intel-card.featured:not(.hq-music-card) h2{font-size:clamp(36px,5vw,90px)}
 }
-#intel .hq-intel-duo .intel-card.featured.hq-stylez-card{
+#intel .hq-intel-duo .intel-card.featured.hq-music-card{
  background:#15110e;border:1px solid #ad8351;color:#f3f1ea;
  grid-template-rows:auto auto auto auto auto;gap:12px;padding:20px 14px;align-content:center;
 }
-#intel .hq-intel-duo .hq-stylez-card::before{display:none}
-#intel .hq-intel-duo .hq-stylez-card .tag{color:#f8d800;grid-row:auto}
-#intel .hq-intel-duo .hq-stylez-card .hq-album-cover{display:block;grid-row:2;width:min(100%,176px);aspect-ratio:1;border:1px solid #ad8351;overflow:hidden;transition:transform .2s,border-color .2s}
-#intel .hq-intel-duo .hq-stylez-card .hq-album-cover:hover,#intel .hq-intel-duo .hq-stylez-card .hq-album-cover:focus-visible{transform:scale(1.025);border-color:#f8d800}
-#intel .hq-intel-duo .hq-stylez-card .hq-album-cover img{width:100%;height:100%;display:block;object-fit:cover}
-#intel .hq-intel-duo .intel-card.featured.hq-stylez-card h2{grid-row:3;white-space:normal;font-size:clamp(22px,2.45vw,39px);line-height:1;letter-spacing:-.055em}
-#intel .hq-intel-duo .intel-card.featured.hq-stylez-card p{grid-row:4;color:#e5d8c7;font-size:13px;line-height:1.35}
-#intel .hq-intel-duo .hq-stylez-card .hq-stylez-links{grid-row:5;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%}
-#intel .hq-intel-duo .hq-stylez-card .hq-stylez-links .hq-intel-launch{width:auto;min-width:110px}
-#intel .hq-intel-duo .hq-stylez-card .hq-stylez-profile{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;color:#f8d800;border:1px solid #ad8351;text-decoration:none;font:500 11px "DM Mono",monospace;letter-spacing:.08em}
-#intel .hq-intel-duo .hq-stylez-card .hq-stylez-profile:hover,#intel .hq-intel-duo .hq-stylez-card .hq-stylez-profile:focus-visible{border-color:#f8d800;background:#272016}
+#intel .hq-intel-duo .hq-music-card::before{display:none}
+#intel .hq-intel-duo .hq-music-card .tag{color:#f8d800;grid-row:auto}
+#intel .hq-intel-duo .hq-music-card .hq-album-cover{display:block;grid-row:2;width:min(100%,176px);aspect-ratio:1;border:1px solid #ad8351;overflow:hidden;transition:transform .2s,border-color .2s}
+#intel .hq-intel-duo .hq-music-card .hq-album-cover:hover,#intel .hq-intel-duo .hq-music-card .hq-album-cover:focus-visible{transform:scale(1.025);border-color:#f8d800}
+#intel .hq-intel-duo .hq-music-card .hq-album-cover img{width:100%;height:100%;display:block;object-fit:cover}
+#intel .hq-intel-duo .intel-card.featured.hq-music-card h2{grid-row:3;white-space:normal;font-size:clamp(22px,2.45vw,39px);line-height:1;letter-spacing:-.055em}
+#intel .hq-intel-duo .intel-card.featured.hq-music-card p{grid-row:4;color:#e5d8c7;font-size:13px;line-height:1.35}
+#intel .hq-intel-duo .hq-music-card .hq-music-links{grid-row:5;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%}
+#intel .hq-intel-duo .hq-music-card .hq-music-links .hq-intel-launch{width:auto;min-width:110px}
 @media(max-width:800px){
- #intel .hq-intel-duo .intel-card.featured.hq-stylez-card{padding:18px 12px;gap:10px;scroll-snap-align:start}
- #intel .hq-intel-duo .hq-stylez-card .hq-album-cover{width:min(100%,150px)}
- #intel .hq-intel-duo .intel-card.featured.hq-stylez-card h2{font-size:clamp(23px,6vw,32px)}
+ #intel .hq-intel-duo .intel-card.featured.hq-music-card{padding:18px 12px;gap:10px;scroll-snap-align:start}
+ #intel .hq-intel-duo .hq-music-card .hq-album-cover{width:min(100%,150px)}
+ #intel .hq-intel-duo .intel-card.featured.hq-music-card h2{font-size:clamp(23px,6vw,32px)}
 }
-@media(prefers-reduced-motion:reduce){#intel .hq-intel-duo .hq-stylez-card .hq-album-cover{transition:none}}
+@media(prefers-reduced-motion:reduce){#intel .hq-intel-duo .hq-music-card .hq-album-cover{transition:none}}
 </style>
 <style>
 /* Keep all Latest Intel calls to action on the same horizontal baseline. */
@@ -438,26 +436,25 @@
  align-content:stretch;gap:12px;padding-block:24px;
  grid-template-rows:18px minmax(min-content,1fr) 70px 44px 18px;
 }
-#intel .hq-intel-duo .intel-card.featured:not(.hq-stylez-card) h2{align-self:center}
-#intel .hq-intel-duo .intel-card.featured.hq-stylez-card{
+#intel .hq-intel-duo .intel-card.featured:not(.hq-music-card) h2{align-self:center}
+#intel .hq-intel-duo .intel-card.featured.hq-music-card{
  align-content:stretch;gap:12px;padding-block:24px;
  grid-template-rows:18px minmax(min-content,1fr) auto auto 44px 18px;
 }
-#intel .hq-intel-duo .hq-stylez-card .hq-album-cover{align-self:center}
-#intel .hq-intel-duo .hq-stylez-card .hq-stylez-links{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
- width:min(100%,280px);height:44px;align-items:stretch;
+#intel .hq-intel-duo .hq-music-card .hq-album-cover{align-self:center}
+#intel .hq-intel-duo .hq-music-card .hq-music-links{
+ display:grid;grid-template-columns:1fr;
+ width:min(100%,160px);height:44px;align-items:stretch;
 }
-#intel .hq-intel-duo .hq-stylez-card .hq-stylez-links .hq-intel-launch,
-#intel .hq-intel-duo .hq-stylez-card .hq-stylez-links .hq-stylez-profile{
+#intel .hq-intel-duo .hq-music-card .hq-music-links .hq-intel-launch{
  width:100%;min-width:0;height:44px;padding-inline:4px;white-space:nowrap;letter-spacing:.05em;
  grid-row:1;
 }
 @media(max-width:800px){
  #intel .hq-intel-duo .intel-card.featured{padding-block:20px;grid-template-rows:18px minmax(min-content,1fr) 60px 44px 18px}
- #intel .hq-intel-duo .intel-card.featured.hq-stylez-card{padding-block:20px;grid-template-rows:18px minmax(min-content,1fr) auto auto 44px 18px}
+ #intel .hq-intel-duo .intel-card.featured.hq-music-card{padding-block:20px;grid-template-rows:18px minmax(min-content,1fr) auto auto 44px 18px}
 }
-@media(max-width:360px){#intel .hq-intel-duo .intel-card.featured:not(.hq-stylez-card){grid-template-rows:18px minmax(min-content,1fr) 78px 44px 18px}}
+@media(max-width:360px){#intel .hq-intel-duo .intel-card.featured:not(.hq-music-card){grid-template-rows:18px minmax(min-content,1fr) 78px 44px 18px}}
 </style>
 </head>
 <body>
@@ -592,14 +589,13 @@
         <span class="mono muted">LIVE FILE</span>
       </div>
       <div class="intel-grid hq-intel-single hq-intel-duo" tabindex="0" aria-label="Latest Intel announcements">
-        <article class="intel-card featured hq-stylez-card">
-          <span class="tag mono">ARTIST SPOTLIGHT / 12.11</span>
-          <a class="hq-album-cover" href="https://unitedmasters.com/m/live-more-care-less-3" target="_blank" rel="noopener noreferrer" aria-label="Explore Live More Care Less 3 on UnitedMasters"><img src="/assets/stylez-b-live-more-care-less-3.webp" width="1000" height="1000" alt="STYLEZ B — Live More Care Less 3 album cover" decoding="async"></a>
-          <h2>STYLEZ B</h2>
-          <p>LIVE MORE CARE LESS 3<br>Happy birthday, my brother.</p>
-          <div class="hq-stylez-links">
-            <a class="text-link hq-intel-launch" href="https://unitedmasters.com/m/live-more-care-less-3" target="_blank" rel="noopener noreferrer">ALBUM<svg class="hq-minimal-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.5L12.5 3.5M5 3.5H12.5V11"/></svg></a>
-            <a class="hq-stylez-profile" href="/stylez-b/">SPOTLIGHT<svg class="hq-minimal-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.5L12.5 3.5M5 3.5H12.5V11"/></svg></a>
+        <article class="intel-card featured hq-music-card">
+          <span class="tag mono">NEW SINGLE</span>
+          <a class="hq-album-cover" href="https://distrokid.com/hyperfollow/domdior/trophies-feat-yungtreyski" target="_blank" rel="noopener noreferrer" aria-label="Listen to Trophies on DistroKid"><img src="/assets/dom-dior-trophies.webp" width="2047" height="2047" alt="Trophies by Dom Dior feat. Yungtreyski" decoding="async"></a>
+          <h2>TROPHIES</h2>
+          <p>Dom Dior feat. Yungtreyski<br><span style="color:#f8d800">Produced by 009fly</span></p>
+          <div class="hq-music-links">
+            <a class="text-link hq-intel-launch" href="https://distrokid.com/hyperfollow/domdior/trophies-feat-yungtreyski" target="_blank" rel="noopener noreferrer">LISTEN<svg class="hq-minimal-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.5L12.5 3.5M5 3.5H12.5V11"/></svg></a>
           </div>
         </article>
         <article class="intel-card featured">
